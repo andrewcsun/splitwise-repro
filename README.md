@@ -7,7 +7,7 @@ The analysis and plots run on a laptop, not on the GPU.
 ## TL;DR (on the GPU machine)
 
 ```bash
-git clone https://github.com/asun1026/splitwise-repro.git   # private: `gh auth login` or a PAT first
+git clone https://github.com/andrewcsun/splitwise-repro.git   # private: `gh auth login` or a PAT first
 cd splitwise-repro                   # later updates: git pull
 ./setup_env.sh                       # venv + latest vLLM (~5 min)
 source .venv/bin/activate
