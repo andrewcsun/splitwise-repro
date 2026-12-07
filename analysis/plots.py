@@ -96,7 +96,7 @@ def fig_e0(out):
 # ---- E1 ---------------------------------------------------------------------
 def fig_e1(run, cmp, out):
     pf, dc = R.prefill(run), R.decode(run)
-    fig, (a, b) = plt.subplots(1, 2, figsize=(FULL * 0.62, H))
+    fig, (a, b) = plt.subplots(2, 1, figsize=(COL, 3.7))
     for cfg in _configs(pf):
         lab, col, mk = CFG[cfg]
         s = pf[(pf.config == cfg) & (pf.b == 1)].sort_values("P")
@@ -116,8 +116,8 @@ def fig_e1(run, cmp, out):
     a.set_yscale("log")
     a.set_xlabel("Prompt length P (tokens), batch 1")
     a.set_ylabel("TTFT (ms)")
-    a.set_title("(a) Prompt phase", loc="left")
-    a.legend(loc="upper left")
+    a.set_title("(a) Prompt phase: TTFT vs. prompt length", loc="left")
+    a.legend(loc="upper left", fontsize=6)
 
     for cfg in _configs(dc):
         lab, col, mk = CFG[cfg]
@@ -131,12 +131,12 @@ def fig_e1(run, cmp, out):
     m = dc[dc.config == "llama31_bf16"].set_index("b")
     if 1 in m.index and 64 in m.index:
         r = m.loc[64, "tbt_s"] / m.loc[1, "tbt_s"]
-        b.text(0.02, 0.88, f"Llama-3.1 bf16: TBT(b=64) = {r:.1f}x TBT(b=1)", transform=b.transAxes,
+        b.text(0.02, 0.84, f"Llama-3.1 bf16: TBT(64) / TBT(1) = {r:.2f}", transform=b.transAxes,
                va="top", fontsize=6, color=INK2)
     _log2x(b)
     b.set_xlabel(f"Batch size (context {C.DECODE_CTX})")
     b.set_ylabel("TBT (ms)")
-    b.set_title("(b) Token phase", loc="left")
+    b.set_title("(b) Token phase: TBT vs. batch size", loc="left")
     b.text(0.02, 0.97, "hollow/dotted: beyond KV capacity", transform=b.transAxes, va="top",
            fontsize=6, color=INK2)
     _save(fig, out, "e1_latency", run.simulated)
@@ -152,7 +152,7 @@ def prefill_knee(pf, cfg, frac=0.9):
 
 def fig_e2(run, out):
     pf, dc = R.prefill(run), R.decode(run)
-    fig, (a, b) = plt.subplots(1, 2, figsize=(FULL * 0.62, H))
+    fig, (a, b) = plt.subplots(2, 1, figsize=(COL, 3.7))
     for cfg in _configs(pf):
         lab, col, mk = CFG[cfg]
         knee, env = prefill_knee(pf, cfg)
@@ -161,13 +161,14 @@ def fig_e2(run, out):
             pts = pf[pf.config == cfg]
             a.scatter(pts.tokens, pts.tok_s / 1e3, s=6, color=col, alpha=0.35, lw=0)
             a.axvline(knee, color=col, ls=":", lw=1)
-            a.annotate(f"90% of peak\nat {knee} tok", (knee, 0.04), xycoords=("data", "axes fraction"),
-                       xytext=(4, 0), textcoords="offset points", fontsize=6, color=INK2)
+            a.annotate(f"90% of peak\nat {knee} tok", (knee, 0.97), xycoords=("data", "axes fraction"),
+                       xytext=(-3, 0), textcoords="offset points", fontsize=6, color=INK2,
+                       ha="right", va="top")
     _log2x(a)
     a.set_xlabel("Batched prompt tokens per step (b x P)")
     a.set_ylabel("Prefill throughput (k tok/s)")
-    a.set_title("(a) Prompt phase", loc="left")
-    a.legend(loc="upper left", fontsize=6)
+    a.set_title("(a) Prompt phase: throughput vs. batched tokens", loc="left")
+    a.legend(loc="lower right", fontsize=6)
 
     for cfg in _configs(dc):
         lab, col, mk = CFG[cfg]
@@ -179,7 +180,8 @@ def fig_e2(run, out):
     _log2x(b)
     b.set_xlabel(f"Batch size (context {C.DECODE_CTX})")
     b.set_ylabel("Decode throughput (k tok/s)")
-    b.set_title("(b) Token phase", loc="left")
+    b.set_title("(b) Token phase: throughput vs. batch size", loc="left")
+    b.legend(loc="center left", fontsize=6)
     b.text(0.02, 0.97, "dotted: KV-cache capacity", transform=b.transAxes, va="top",
            fontsize=6, color=INK2)
     _save(fig, out, "e2_throughput", run.simulated)
@@ -189,7 +191,7 @@ def fig_e2(run, out):
 def fig_e3(run, out):
     dc = R.decode(run)
     gpu = run.gpu
-    fig, (a, b) = plt.subplots(1, 2, figsize=(FULL * 0.62, H))
+    fig, (a, b) = plt.subplots(2, 1, figsize=(COL, 4.0))
     ctxs = np.geomspace(256, 32768, 60)
     for cfg in [c for c in CFG if c in run.meta or c in set(dc.config)]:
         if cfg == "smoke":
@@ -209,7 +211,7 @@ def fig_e3(run, out):
     a.set_ylabel("Max concurrent sequences")
     a.set_title("(a) Capacity (solid) vs bandwidth wall (dashed)", loc="left", fontsize=7)
     h, l = a.get_legend_handles_labels()
-    fig.legend(h, l, loc="lower center", ncol=4, fontsize=6, bbox_to_anchor=(0.5, -0.06))
+    fig.legend(h, l, loc="lower center", ncol=2, fontsize=6, bbox_to_anchor=(0.5, -0.07))
 
     for cfg in _configs(dc):
         lab, col, mk = CFG[cfg]
@@ -232,15 +234,15 @@ def _roofline_panel(ax, run):
     pf, dc = R.prefill(run), R.decode(run)
     x = np.geomspace(0.5, 3e4, 200)
     ax.plot(x, np.minimum(gpu.bf16_tflops, x * gpu.hbm_TBps), color=INK, lw=1.2)
-    ax.annotate(f"bf16 {gpu.bf16_tflops:.0f} TFLOP/s", (x[-1], gpu.bf16_tflops), ha="right",
+    ax.annotate(f"bf16 {gpu.bf16_tflops:.0f} TFLOP/s", (gpu.ridge * 1.15, gpu.bf16_tflops * 1.08), ha="left",
                 va="bottom", fontsize=6.5, color=INK2)
     if gpu.fp8_tflops:
         ax.plot(x, np.minimum(gpu.fp8_tflops, x * gpu.hbm_TBps), color=INK, lw=0.8, ls="--")
-        ax.annotate("fp8", (x[-1], gpu.fp8_tflops), ha="right", va="bottom", fontsize=6.5, color=INK2)
+        ax.annotate("fp8", (gpu.ridge * 2.3, gpu.fp8_tflops * 1.08), ha="left", va="bottom", fontsize=6.5, color=INK2)
     ax.axvline(gpu.ridge, color=REF, ls=":", lw=0.8)
     ax.annotate(f"ridge {gpu.ridge:.0f}", (gpu.ridge, 0.6), rotation=90, fontsize=6, color=INK2,
                 ha="right", va="bottom")
-    ax.annotate(f"HBM {gpu.hbm_TBps:.2f} TB/s", (0.6, 0.6 * gpu.hbm_TBps * 2.2), fontsize=6.5,
+    ax.annotate(f"HBM {gpu.hbm_TBps:.2f} TB/s", (0.6, 40), fontsize=6.5,
                 color=INK2, va="bottom")
     for cfg in _configs(pf):
         mk = CFG[cfg][2]
@@ -264,7 +266,8 @@ def _roofline_panel(ax, run):
     for P in (128, 8192):
         r = p1[p1.P == P]
         if len(r):
-            ax.annotate(f"P={P}", (r.ai.iloc[0], r.tflops.iloc[0]), xytext=(-4, 5), ha="right",
+            ax.annotate(f"P={P}", (r.ai.iloc[0], r.tflops.iloc[0]),
+                        xytext=(-6, 6) if P == 128 else (0, -11), ha="right" if P == 128 else "center",
                         textcoords="offset points", fontsize=6, color=INK2)
     ax.set_xscale("log")
     ax.set_yscale("log")
@@ -276,7 +279,7 @@ def _roofline_panel(ax, run):
 
 def fig_e4(run, cmp, out):
     runs = [r for r in (run, cmp) if r is not None and r.gpu is not None]
-    fig, axes = plt.subplots(1, len(runs), figsize=(COL if len(runs) == 1 else FULL * 0.62, 2.4),
+    fig, axes = plt.subplots(1, len(runs), figsize=(COL if len(runs) == 1 else 5.6, 2.4),
                              squeeze=False)
     for ax, r in zip(axes[0], runs):
         _roofline_panel(ax, r)

@@ -1,0 +1,11 @@
+\begin{tabular}{lrllrrrrr}
+\toprule
+Config & $n_{kv}$ & Weights & KV & $k$ (KB) & $W$ (GB) & Max ctx & \multicolumn{2}{c}{KV cap. (tokens)} \\
+ & & & & & & & H100 & A100 \\
+\midrule
+GQA & 8 & BF16 & BF16 & 128 & 15.0 & 8448 & 419k & 421k \\
+MHA & 32 & BF16 & BF16 & 512 & 13.2 & 4096 & 114k & 115k \\
+GQA-K8 & 8 & BF16 & FP8 & 64 & 15.0 & 8448 & 839k & 842k \\
+GQA-W8 & 8 & FP8 & FP8 & 64 & 8.0 & 8448 & 945k & -- \\
+\bottomrule
+\end{tabular}
