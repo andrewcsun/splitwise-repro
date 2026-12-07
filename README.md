@@ -9,7 +9,7 @@ Recorded runs (Dec 2026, vLLM 0.11.2): `results/h100-20261207T0244/` and `result
 ## TL;DR (on the GPU machine)
 
 ```bash
-git clone https://github.com/andrewcsun/splitwise-repro.git   # private: `gh auth login` or a PAT first
+git clone https://github.com/andrewcsun/splitwise-repro.git
 cd splitwise-repro                   # later updates: git pull
 ./setup_env.sh                       # venv + latest vLLM (~5 min)
 source .venv/bin/activate
