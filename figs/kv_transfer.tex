@@ -1,0 +1,12 @@
+\begin{tabular}{lrrrlll}
+\toprule
+config & P & kv_MB & ttft_ms & PCIe5 x16 (64 GB/s) & IB 400 Gb/s (50 GB/s) & IB 200 Gb/s (25 GB/s) \\
+\midrule
+llama2_bf16 & 1500 & 786.4 & 36.7 & 12.3 ms (33%) & 15.7 ms (43%) & 31.5 ms (86%) \\
+llama2_bf16 & 3000 & 1572.9 & NaN & 24.6 ms & 31.5 ms & 62.9 ms \\
+llama31_bf16 & 1500 & 196.6 & 38.1 & 3.1 ms (8%) & 3.9 ms (10%) & 7.9 ms (21%) \\
+llama31_bf16 & 3000 & 393.2 & 75.8 & 6.1 ms (8%) & 7.9 ms (10%) & 15.7 ms (21%) \\
+llama31_fp8kv & 1500 & 98.3 & 38.1 & 1.5 ms (4%) & 2.0 ms (5%) & 3.9 ms (10%) \\
+llama31_fp8kv & 3000 & 196.6 & 75.8 & 3.1 ms (4%) & 3.9 ms (5%) & 7.9 ms (10%) \\
+\bottomrule
+\end{tabular}

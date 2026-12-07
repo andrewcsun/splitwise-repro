@@ -1,0 +1,2 @@
+[04:18:24] config=llama31_fp8 gpu={'name': 'NVIDIA A100-SXM4-80GB', 'mem_GB': 85.89934592, 'cc': 8.0} phases=['prefill', 'decode']
+[04:18:24] SKIP llama31_fp8: needs compute capability >= 8.9, have 8.0

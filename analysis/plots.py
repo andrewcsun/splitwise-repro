@@ -106,7 +106,7 @@ def fig_e1(run, cmp, out):
         s = pc[(pc.config == "llama31_bf16") & (pc.b == 1)].sort_values("P")
         if len(s):
             a.plot(s.P, s.time_s * 1e3, marker="o", color=S1, ls="--", mfc="white",
-                   label=f"{CFG['llama31_bf16'][0]} ({cmp.gpu_label})")
+                   label=f"{cmp.gpu_label.split()[0]}: Llama-3.1 bf16")
     s = pf[(pf.config == "llama31_bf16") & (pf.b == 1)].sort_values("P")
     if len(s):
         ref = s[s.P == 2048].time_s.iloc[0] * 1e3 if (s.P == 2048).any() else s.time_s.iloc[-1] * 1e3

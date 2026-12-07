@@ -4,6 +4,8 @@ This kit reproduces the phase characterization from Splitwise (ISCA'24, Sec. III
 You run it on an H100, and on an A100 if one is available. It produces a small `results_<gpu>.zip` that you email back.
 The analysis and plots run on a laptop, not on the GPU.
 
+Recorded runs (Dec 2026, vLLM 0.11.2): `results/h100-20261207T0244/` and `results/a100-20261207T0244/`; figures and the claim-vs-result table are in `figs/`.
+
 ## TL;DR (on the GPU machine)
 
 ```bash

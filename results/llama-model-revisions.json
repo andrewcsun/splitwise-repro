@@ -1,0 +1,16 @@
+[
+  {
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+    "path": "<repo>/models/Llama-3.1-8B-Instruct",
+    "weight_files": 4,
+    "weight_bytes": 16060556376
+  },
+  {
+    "model": "meta-llama/Llama-2-7b-hf",
+    "revision": "01c7f73d771dfac7d292323805ebc428287df4f9",
+    "path": "<repo>/models/Llama-2-7b-hf",
+    "weight_files": 2,
+    "weight_bytes": 13476876272
+  }
+]

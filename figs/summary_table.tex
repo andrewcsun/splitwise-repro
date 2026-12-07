@@ -1,0 +1,24 @@
+\begin{tabular}{p{0.3cm}p{2.6cm}p{3.4cm}p{0.6cm}}
+\toprule
+insight & paper & ours & holds \\
+\midrule
+I & Median prompt/output: coding ~1500/13, conversation ~1020/129 & 2023 trace: 1469/13 and 1020/129; 2024 trace: 1930/8 and 928/41 & yes \\
+III & Most E2E time is in the token phase & coding 2023: median 73% of E2E in decode, 78% of requests >50%; coding 2024: median 47% of E2E in decode, 48% of requests >50%; conversation 2023: median 98% of E2E in decode, 100% of requests >50%; conversation 2024: median 92% of E2E in decode, 86% of requests >50% & ? \\
+IV & Prompt throughput saturates at ~2048 batched tokens (8xH100, 70B/176B) & 90% of peak prefill throughput at 2048 tokens; peak 43.7k tok/s & ? \\
+IV & TBT at batch 64 only ~2x batch 1; batching decode is nearly free throughput & TBT(64)/TBT(1) = 1.66; throughput x38 at batch 64 & ? \\
+III & A 1500-token prompt costs about as much as 6 output tokens (BLOOM-176B) & TTFT(1500) = 5 x TBT(batch 1) & ? \\
+V & Prompt phase compute-bound, token phase memory-bound & Prefill P=2048: AI 1943 FLOP/B (ridge 295), 579 TFLOP/s = 59% of peak. Decode b=1: AI 1.0, 2170 GB/s = 65% of HBM BW & ? \\
+V & Token-phase batch is limited by memory capacity (KV cache) & llama2_bf16: KV capacity 94 seqs @ 1216 ctx; bandwidth wall (KV bytes = weight bytes) at b~22; peak decode 3,387 tok/s & ? \\
+V & Token-phase batch is limited by memory capacity (KV cache) & llama31_bf16: KV capacity 345 seqs @ 1216 ctx; bandwidth wall (KV bytes = weight bytes) at b~99; peak decode 10,070 tok/s & ? \\
+V & Token-phase batch is limited by memory capacity (KV cache) & llama31_fp8kv: KV capacity 690 seqs @ 1216 ctx; bandwidth wall (KV bytes = weight bytes) at b~199; peak decode 13,405 tok/s & ? \\
+V & Token-phase batch is limited by memory capacity (KV cache) & llama31_fp8: KV capacity 777 seqs @ 1216 ctx; bandwidth wall (KV bytes = weight bytes) at b~106; peak decode 14,873 tok/s & ? \\
+VI & Prompt phase uses the power budget; token phase does not & Prefill up to 697 W (100% TDP); decode 431-675 W across batch 1-256 & ? \\
+VII & H100/A100 latency TTFT b=1 P=1024 paper 0.51-0.54 & measured 0.37, roofline model 0.32 & ? \\
+VII & H100/A100 latency TTFT b=1 P=2048 paper 0.51-0.54 & measured 0.38, roofline model 0.32 & ? \\
+VII & H100/A100 latency TTFT b=8 P=2048 & measured 0.37, roofline model 0.32 & ? \\
+VII & H100/A100 latency TBT b=1 paper 0.7-0.7 & measured 0.60, roofline model 0.61 & ? \\
+VII & H100/A100 latency TBT b=16 & measured 0.59, roofline model 0.61 & ? \\
+VII & H100/A100 latency TBT b=64 & measured 0.53, roofline model 0.61 & ? \\
+VII & H100/A100 latency E2E b=1 P=1024 N=192 paper 0.58-0.68 & measured 0.59, roofline model 0.60 & ? \\
+\bottomrule
+\end{tabular}

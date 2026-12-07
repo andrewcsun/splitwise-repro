@@ -1,0 +1,99 @@
+{
+  "config": "smoke",
+  "cfg": {
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "arch": "qwen25_05b",
+    "dtype": "bfloat16",
+    "kv_cache_dtype": "auto",
+    "quantization": null,
+    "max_model_len": 4096,
+    "phases": [
+      "prefill",
+      "decode",
+      "power"
+    ],
+    "smoke": true
+  },
+  "gpu": {
+    "name": "NVIDIA A100-SXM4-80GB",
+    "mem_GB": 85.89934592,
+    "cc": 8.0
+  },
+  "engine_kwargs": {
+    "gpu_memory_utilization": 0.9,
+    "enable_prefix_caching": false,
+    "enable_chunked_prefill": false,
+    "max_num_batched_tokens": 32768,
+    "max_num_seqs": 1024,
+    "seed": 0,
+    "disable_log_stats": false,
+    "model": "<repo>/models/Qwen2.5-0.5B-Instruct",
+    "dtype": "bfloat16",
+    "kv_cache_dtype": "auto",
+    "max_model_len": 4096
+  },
+  "capacity_inprocess": {
+    "num_gpu_blocks": 353813,
+    "block_size": 16,
+    "cache_dtype": "auto"
+  },
+  "load_s": 142.23528671264648,
+  "dry_run": false,
+  "settings": {
+    "DECODE_BATCHES": [
+      1,
+      8
+    ],
+    "DECODE_CTX": 1024,
+    "DECODE_N1": 8,
+    "DECODE_N2": 24,
+    "FULL_ORDER": [
+      "llama31_bf16",
+      "llama2_bf16",
+      "llama31_fp8kv",
+      "llama31_fp8"
+    ],
+    "POWERCAP_DECODE_BATCHES": [
+      1,
+      64
+    ],
+    "POWERCAP_FRACTIONS": [
+      1.0,
+      0.75,
+      0.5
+    ],
+    "POWERCAP_PREFILL_POINTS": [
+      [
+        1,
+        2048
+      ],
+      [
+        8,
+        2048
+      ]
+    ],
+    "POWER_DECODE_BATCHES": [
+      8
+    ],
+    "POWER_DECODE_TOKENS": 64,
+    "POWER_PREFILL_POINTS": [
+      [
+        1,
+        1024
+      ]
+    ],
+    "POWER_SECONDS": 2.0,
+    "PREFILL_BATCHES": [
+      1,
+      4
+    ],
+    "PREFILL_LENS": [
+      128,
+      1024
+    ],
+    "PREFILL_MAX_TOKENS_PER_STEP": 32768,
+    "REPS_DECODE": 2,
+    "REPS_PREFILL": 2,
+    "WARMUP": 1
+  }
+}

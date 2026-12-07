@@ -1,0 +1,144 @@
+{
+  "config": "llama31_fp8",
+  "cfg": {
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "arch": "llama31_8b",
+    "dtype": "bfloat16",
+    "kv_cache_dtype": "fp8",
+    "quantization": "fp8",
+    "max_model_len": 8448,
+    "min_cc": 8.9,
+    "phases": [
+      "prefill",
+      "decode"
+    ]
+  },
+  "gpu": {
+    "name": "NVIDIA H100 80GB HBM3",
+    "mem_GB": 85.520809984,
+    "cc": 9.0
+  },
+  "engine_kwargs": {
+    "gpu_memory_utilization": 0.9,
+    "enable_prefix_caching": false,
+    "enable_chunked_prefill": false,
+    "max_num_batched_tokens": 32768,
+    "max_num_seqs": 1024,
+    "seed": 0,
+    "disable_log_stats": false,
+    "model": "<repo>/models/Llama-3.1-8B-Instruct",
+    "dtype": "bfloat16",
+    "kv_cache_dtype": "fp8",
+    "max_model_len": 8448,
+    "quantization": "fp8"
+  },
+  "capacity_inprocess": {
+    "num_gpu_blocks": 59074,
+    "block_size": 16,
+    "cache_dtype": "fp8"
+  },
+  "load_s": 57.47969198226929,
+  "dry_run": false,
+  "settings": {
+    "DECODE_BATCHES": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      96,
+      128,
+      192,
+      256,
+      384,
+      512,
+      768,
+      1024
+    ],
+    "DECODE_CTX": 1024,
+    "DECODE_N1": 64,
+    "DECODE_N2": 192,
+    "FULL_ORDER": [
+      "llama31_bf16",
+      "llama2_bf16",
+      "llama31_fp8kv",
+      "llama31_fp8"
+    ],
+    "POWERCAP_DECODE_BATCHES": [
+      1,
+      64
+    ],
+    "POWERCAP_FRACTIONS": [
+      1.0,
+      0.75,
+      0.5
+    ],
+    "POWERCAP_PREFILL_POINTS": [
+      [
+        1,
+        2048
+      ],
+      [
+        8,
+        2048
+      ]
+    ],
+    "POWER_DECODE_BATCHES": [
+      1,
+      8,
+      32,
+      128,
+      256
+    ],
+    "POWER_DECODE_TOKENS": 512,
+    "POWER_PREFILL_POINTS": [
+      [
+        1,
+        512
+      ],
+      [
+        1,
+        2048
+      ],
+      [
+        1,
+        8192
+      ],
+      [
+        4,
+        2048
+      ],
+      [
+        16,
+        2048
+      ]
+    ],
+    "POWER_SECONDS": 8.0,
+    "PREFILL_BATCHES": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128,
+      256
+    ],
+    "PREFILL_LENS": [
+      128,
+      256,
+      512,
+      1024,
+      2048,
+      4096,
+      8192
+    ],
+    "PREFILL_MAX_TOKENS_PER_STEP": 32768,
+    "REPS_DECODE": 3,
+    "REPS_PREFILL": 5,
+    "WARMUP": 2
+  }
+}

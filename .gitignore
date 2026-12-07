@@ -10,3 +10,8 @@ data/azure/*_1week.csv
 results/dry*/
 figs-dry/
 *.zip
+.venv-*/
+.uv-cache/
+.uv-python/
+models/
+.benchmark-cache/
