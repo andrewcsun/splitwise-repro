@@ -1,0 +1,54 @@
+[
+  {
+    "service": "coding",
+    "year": 2023,
+    "n": 8819,
+    "prompt_median": 1469.0,
+    "prompt_p90": 5187.5999999999985,
+    "prompt_mean": 2047.848282118154,
+    "output_median": 13.0,
+    "output_p90": 55.0,
+    "output_mean": 27.88252636353328,
+    "frac_output_le_16": 0.6252409570246059,
+    "prompt_to_output_ratio_median": 91.8125
+  },
+  {
+    "service": "conversation",
+    "year": 2023,
+    "n": 19366,
+    "prompt_median": 1020.0,
+    "prompt_p90": 2734.5,
+    "prompt_mean": 1154.6974078281523,
+    "output_median": 129.0,
+    "output_p90": 424.0,
+    "output_mean": 211.12594237323142,
+    "frac_output_le_16": 0.01130847877723846,
+    "prompt_to_output_ratio_median": 3.581818181818182
+  },
+  {
+    "service": "coding",
+    "year": 2024,
+    "n": 16803695,
+    "prompt_median": 1930.0,
+    "prompt_p90": 6251.0,
+    "prompt_mean": 2511.27569103105,
+    "output_median": 8.0,
+    "output_p90": 43.0,
+    "output_mean": 22.689729967129253,
+    "frac_output_le_16": 0.7269172643278755,
+    "prompt_to_output_ratio_median": 238.33333333333334
+  },
+  {
+    "service": "conversation",
+    "year": 2024,
+    "n": 27303999,
+    "prompt_median": 928.0,
+    "prompt_p90": 3830.0,
+    "prompt_mean": 1631.579539612494,
+    "output_median": 41.0,
+    "output_p90": 342.0,
+    "output_mean": 105.5091875003365,
+    "frac_output_le_16": 0.27666804412057006,
+    "prompt_to_output_ratio_median": 20.818181818181817
+  }
+]

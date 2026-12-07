@@ -1,0 +1,12 @@
+# environments
+.venv/
+.venv-local/
+__pycache__/
+*.pyc
+.DS_Store
+# large raw traces (re-download: see analysis/traces.py)
+data/azure/*_1week.csv
+# local outputs
+results/dry*/
+figs-dry/
+*.zip
